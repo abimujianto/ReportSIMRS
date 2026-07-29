@@ -5,8 +5,8 @@
                 <div class="filter-header">
                     <div>
                         <span class="eyebrow">Tarik Data</span>
-                        <h1>Data Rawat Inap</h1>
-                        <p>Ambil data laporan Rawat Inap dari API berdasarkan rentang tanggal.</p>
+                        <h1>Buku Register Rawat Inap</h1>
+                        <p>Ambil data rawat inap dari API berdasarkan rentang tanggal.</p>
                     </div>
 
                     <Tag
@@ -17,7 +17,7 @@
 
                 <div class="filter-grid">
                     <div class="field">
-                        <label for="start-date">Tahun Bulan</label>
+                        <label for="start-date">Tanggal Awal</label>
                         <DatePicker
                             inputId="start-date"
                             v-model="startDate"
@@ -26,7 +26,16 @@
                             showButtonBar
                             fluid />
                     </div>
- 
+                    <div class="field">
+                        <label for="end-date">Tanggal Akhir</label>
+                        <DatePicker
+                            inputId="end-date"
+                            v-model="endDate"
+                            dateFormat="yy-mm-dd"
+                            showIcon
+                            showButtonBar
+                            fluid />
+                    </div>
                     <div class="filter-actions">
                         <Button
                             label="Tarik Data"
@@ -43,7 +52,6 @@
                             @click="exportExcel" />
                     </div>
                 </div>
-
                 <Message v-if="error" severity="error" class="mt-4">
                     {{ error }}
                 </Message>
@@ -77,68 +85,103 @@
                         <template #body="{ index }">
                             {{ index + 1 }}
                         </template>
+                    </Column> 
+                    <Column field="noPendaftaran" header="No Pendaftaran" sortable style="min-width: 160px">
+                        <template #body="{ data }">{{ getValue(data, "noPendaftaran") }}</template>
                     </Column>
 
-                    <Column field="noRM" header="No. RM" sortable style="min-width: 130px">
-                        <template #body="{ data }">{{ getValue(data, "noRM") }}</template>
+                    <Column field="tglPendaftaran" header="Tgl Pendaftaran" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "tglPendaftaran") }}</template>
+                    </Column>
+                    
+                    <Column field="TglMasukRawatInap" header="Tgl Masuk Rawat" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "TglMasukRawatInap") }}</template>
+                    </Column> 
+
+                    <Column field="noCM" header="No CM" sortable style="min-width: 130px">
+                        <template #body="{ data }">{{ getValue(data, "noCM") }}</template>
                     </Column>
 
-                    <Column field="noIdentitas" header="No. Identitas" sortable style="min-width: 170px">
-                        <template #body="{ data }">{{ getValue(data, "noIdentitas") }}</template>
-                    </Column>
-
-                    <Column field="namaPasien" header="Nama Pasien" sortable style="min-width: 220px">
+                    <Column field="namaLengkap" header="Nama Lengkap" sortable style="min-width: 220px">
                         <template #body="{ data }">
-                            <strong>{{ getValue(data, "namaPasien") }}</strong>
+                            <strong>{{ getValue(data, "namaLengkap") }}</strong>
                         </template>
                     </Column>
 
-                    <Column field="jk" header="JK" style="min-width: 80px">
-                        <template #body="{ data }">{{ getValue(data, "jk") }}</template>
-                    </Column>
-
-                    <Column field="tglLahir" header="Tgl. Lahir" style="min-width: 140px">
-                        <template #body="{ data }">{{ formatDisplayDate(getValue(data, "tglLahir")) }}</template>
+                    <Column field="jenisKelamin" header="Jenis Kelamin" style="min-width: 120px">
+                        <template #body="{ data }">{{ getValue(data, "jenisKelamin") }}</template>
                     </Column>
 
                     <Column field="umur" header="Umur" style="min-width: 110px">
                         <template #body="{ data }">{{ getValue(data, "umur") }}</template>
                     </Column>
 
-                    <Column field="telepon" header="Telepon" style="min-width: 150px">
-                        <template #body="{ data }">{{ getValue(data, "telepon") }}</template>
+                    <Column field="jenisPasien" header="Jenis Pasien" style="min-width: 120px">
+                        <template #body="{ data }">{{ getValue(data, "jenisPasien") }}</template>
                     </Column>
 
-                    <Column field="alamat" header="Alamat" style="min-width: 260px">
-                        <template #body="{ data }">{{ getValue(data, "alamat") }}</template>
+                    <Column field="kecamatan" header="Kecamatan" style="min-width: 160px">
+                        <template #body="{ data }">{{ getValue(data, "kecamatan") }}</template>
                     </Column>
 
-                    <Column field="ruangan" header="Ruangan" sortable style="min-width: 170px">
-                        <template #body="{ data }">{{ getValue(data, "ruangan") }}</template>
+                    <Column field="statusPasienRS" header="Status Pasien RS" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "statusPasienRS") }}</template>
                     </Column>
 
-                    <Column field="instalasiAsal" header="Instalasi Asal" style="min-width: 180px">
-                        <template #body="{ data }">{{ getValue(data, "instalasiAsal") }}</template>
+                    <Column field="statusPasienRuangan" header="Status Pasien Ruangan" style="min-width: 170px">
+                        <template #body="{ data }">{{ getValue(data, "statusPasienRuangan") }}</template>
                     </Column>
 
-                    <Column field="tglMasukAsal" header="Tgl. Masuk Asal" style="min-width: 170px">
-                        <template #body="{ data }">{{ formatDisplayDate(getValue(data, "tglMasukAsal")) }}</template>
+                    <Column field="caraMasuk" header="Cara Masuk" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "caraMasuk") }}</template>
+                    </Column> 
+
+                    <Column field="statusKeluar" header="Status Keluar" style="min-width: 140px">
+                        <template #body="{ data }">{{ getValue(data, "statusKeluar") }}</template>
                     </Column>
 
-                    <Column field="tglMasukIrna" header="Tgl. Masuk IRNA" style="min-width: 170px">
-                        <template #body="{ data }">{{ formatDisplayDate(getValue(data, "tglMasukIrna")) }}</template>
+                    <Column field="statusPulang" header="Status Pulang" style="min-width: 140px">
+                        <template #body="{ data }">{{ getValue(data, "statusPulang") }}</template>
                     </Column>
 
-                    <Column field="jenis" header="Jenis Diagnosa" style="min-width: 170px">
-                        <template #body="{ data }">{{ getValue(data, "jenis") }}</template>
+                    <Column field="kondisiPulang" header="Kondisi Pulang" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "kondisiPulang") }}</template>
                     </Column>
 
-                    <Column field="icD10" header="ICD-10" style="min-width: 120px">
-                        <template #body="{ data }">{{ getValue(data, "icD10") }}</template>
+                    <Column field="TglStopRawat" header="Tgl Stop Rawat" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "TglStopRawat") }}</template>
                     </Column>
+                    
+                    <Column field="tglKeluar" header="Tgl Keluar" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "tglKeluar") }}</template>
+                    </Column>
+
+                    <Column field="noKamarNoBed" header="No Kamar No Bed" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "noKamarNoBed") }}</template>
+                    </Column>
+
+                    <Column field="kelasPelayanan" header="Kelas Pelayanan" style="min-width: 150px">
+                        <template #body="{ data }">{{ getValue(data, "kelasPelayanan") }}</template>
+                    </Column>
+
+                    <Column field="namaSubInstalasi" header="Nama Sub Instalasi" style="min-width: 170px">
+                        <template #body="{ data }">{{ getValue(data, "namaSubInstalasi") }}</template>
+                    </Column> 
+
+                    <Column field="namaRuangan" header="Nama Ruangan" style="min-width: 170px">
+                        <template #body="{ data }">{{ getValue(data, "namaRuangan") }}</template>
+                    </Column> 
+
+                    <Column field="namaInstalasi" header="Nama Instalasi" style="min-width: 170px">
+                        <template #body="{ data }">{{ getValue(data, "namaInstalasi") }}</template>
+                    </Column> 
 
                     <Column field="diagnosa" header="Diagnosa" style="min-width: 260px">
                         <template #body="{ data }">{{ getValue(data, "diagnosa") }}</template>
+                    </Column> 
+
+                    <Column field="NoPakai" header="No Pakai" style="min-width: 260px">
+                        <template #body="{ data }">{{ getValue(data, "NoPakai") }}</template>
                     </Column>
                 </DataTable>
             </template>
@@ -155,7 +198,7 @@ import DataTable from "primevue/datatable";
 import DatePicker from "primevue/datepicker";
 import Message from "primevue/message";
 import Tag from "primevue/tag";
-import { getMalariaReport } from "@/services/reportService";
+import { getIrna } from "@/services/reportService";
 
 const reports = ref([]);
 const loading = ref(false);
@@ -169,21 +212,30 @@ const endDate = ref(today);
 
 const reportColumns = [
     { header: "No" },
-    { header: "No. RM", key: "noRM" },
-    { header: "No. Identitas", key: "noIdentitas" },
-    { header: "Nama Pasien", key: "namaPasien" },
-    { header: "JK", key: "jk" },
-    { header: "Tgl. Lahir", key: "tglLahir", type: "date" },
+    { header: "No Pendaftaran", key: "noPendaftaran" },
+    { header: "Tgl Pendaftaran", key: "tglPendaftaran", type: "date" },
+    { header: "Tgl Masuk Rawat Inap", key: "TglMasukRawatInap", type: "date" },
+    { header: "No CM", key: "noCM" },
+    { header: "Nama Lengkap", key: "namaLengkap" },
+    { header: "Jenis Kelamin", key: "jenisKelamin" },
     { header: "Umur", key: "umur" },
-    { header: "Telepon", key: "telepon" },
-    { header: "Alamat", key: "alamat" },
-    { header: "Ruangan", key: "ruangan" },
-    { header: "Instalasi Asal", key: "instalasiAsal" },
-    { header: "Tgl. Masuk Asal", key: "tglMasukAsal", type: "date" },
-    { header: "Tgl. Masuk IRNA", key: "tglMasukIrna", type: "date" },
-    { header: "Jenis Diagnosa", key: "jenis" },
-    { header: "ICD-10", key: "icD10" },
-    { header: "Diagnosa", key: "diagnosa" }
+    { header: "Jenis Pasien", key: "jenisPasien" },
+    { header: "Kecamatan", key: "kecamatan" },
+    { header: "Status Pasien RS", key: "statusPasienRS" },
+    { header: "Status Pasien Ruangan", key: "statusPasienRuangan" },
+    { header: "Cara Masuk", key: "caraMasuk" }, 
+    { header: "Status Keluar", key: "statusKeluar" },
+    { header: "Status Pulang", key: "statusPulang" },
+    { header: "Kondisi Pulang", key: "kondisiPulang" },
+    { header: "Tgl Stop Rawat", key: "tglStopRawat" },
+    { header: "Tgl Keluar", key: "tglKeluar", type: "date" },
+    { header: "No Kamar No Bed", key: "noKamarNoBed" },
+    { header: "Kelas Pelayanan", key: "kelasPelayanan" },
+    { header: "Nama Sub Instalasi", key: "namaSubInstalasi" }, 
+    { header: "Nama Ruangan", key: "namaRuangan" }, 
+    { header: "Nama Instalasi", key: "namaInstalasi" },
+    { header: "Diagnosa", key: "diagnosa" },
+    { header: "No Pakai", key: "noPakai" }
 ];
 
 const formatApiDate = (value) => {
@@ -206,15 +258,24 @@ const formatDisplayDate = (value) => {
 
     const date = new Date(value);
 
+    // Jika format tanggal tidak valid, kembalikan nilai aslinya
     if (Number.isNaN(date.getTime())) {
         return value;
     }
 
-    return date.toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    });
+    // Fungsi bantuan untuk menambahkan angka 0 di depan (contoh: 5 jadi "05")
+    const pad = (num, size = 2) => String(num).padStart(size, '0');
+
+    const year = date.getFullYear();
+    const month = pad(date.getMonth() + 1); // Bulan dimulai dari 0, jadi ditambah 1
+    const day = pad(date.getDate());
+    const hours = pad(date.getHours());
+    const minutes = pad(date.getMinutes());
+    const seconds = pad(date.getSeconds());
+    const milliseconds = pad(date.getMilliseconds(), 3); // Milidetik butuh 3 digit
+
+    // Gabungkan dengan format YYYY-MM-DD HH:mm:ss.SSS
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
 };
 
 const normalizeRows = (payload) => {
@@ -223,27 +284,38 @@ const normalizeRows = (payload) => {
         : payload?.data || payload?.result || payload?.items || [];
 
     return rows.map((item, index) => ({
-        rowKey: `${getValue(item, "noRM") || "row"}-${index}`,
+        rowKey: `${getValue(item, "noPendaftaran") || "row"}-${index}`,
         ...item
     }));
 };
 
 const getValue = (item, key) => {
     const aliases = {
-        noRM: ["noRM", "noRm", "NoRM", "NoRm", "norm"],
-        noIdentitas: ["noIdentitas", "NoIdentitas", "noKtp", "NoKtp", "nik", "NIK"],
-        namaPasien: ["namaPasien", "NamaPasien", "nama", "Nama"],
-        jk: ["jk", "JK", "jenisKelamin", "JenisKelamin"],
-        tglLahir: ["tglLahir", "TglLahir", "tanggalLahir", "TanggalLahir"],
+        noPendaftaran: ["noPendaftaran", "NoPendaftaran", "No_Pendaftaran", "no_pendaftaran"],
+        tglPendaftaran: ["tglPendaftaran", "TglPendaftaran", "Tgl_Pendaftaran", "tgl_pendaftaran"],
+        tglDirujuk: ["tglDirujuk", "TglDirujuk", "Tgl_Dirujuk", "tgl_dirujuk"],
+        noCM: ["noCM", "NoCM", "No_CM", "no_cm", "noCm"],
+        namaLengkap: ["namaLengkap", "NamaLengkap", "Nama_Lengkap", "nama_lengkap", "nama"],
+        jenisKelamin: ["jenisKelamin", "JenisKelamin", "Jenis_Kelamin", "jenis_kelamin", "jk"],
+        jenisPasien: ["jenisPasien", "JenisPasien", "Jenis_Pasien", "jenis_pasien"],
+        kecamatan: ["kecamatan", "Kecamatan"],
+        statusPasienRS: ["statusPasienRS", "StatusPasienRS", "Status_Pasien_RS", "status_pasien_rs"],
+        statusPasienRuangan: ["statusPasienRuangan", "StatusPasienRuangan", "Status_Pasien_Ruangan", "status_pasien_ruangan"],
+        caraMasuk: ["caraMasuk", "CaraMasuk", "Cara_Masuk", "cara_masuk"],
+        ruanganPerujuk: ["ruanganPerujuk", "RuanganPerujuk", "Ruangan_Perujuk", "ruangan_perujuk"],
+        statusKeluar: ["statusKeluar", "StatusKeluar", "Status_Keluar", "status_keluar"],
+        statusPulang: ["statusPulang", "StatusPulang", "Status_Pulang", "status_pulang"],
+        kondisiPulang: ["kondisiPulang", "KondisiPulang", "Kondisi_Pulang", "kondisi_pulang"],
+        TglStopRawat: ["tglStopRawat", "TglStopRawat", "Tgl_Stop_Rawat", "tgl_stop_rawat"],
+        tglKeluar: ["tglKeluar", "TglKeluar", "Tgl_Keluar", "tgl_keluar"],
+        noKamarNoBed: ["noKamarNoBed", "NoKamarNoBed", "No_Kamar_No_Bed", "no_kamar_no_bed"],
+        kelasPelayanan: ["kelasPelayanan", "KelasPelayanan", "Kelas_Pelayanan", "kelas_pelayanan"],
+        namaSubInstalasi: ["namaSubInstalasi", "NamaSubInstalasi", "Nama_SubInstalasi", "Nama_Sub_Instalasi", "nama_sub_instalasi"],
+        kdRuangan: ["kdRuangan", "KdRuangan", "Kd_Ruangan", "kd_ruangan", "kodeRuangan"],
+        namaRuangan: ["namaRuangan", "NamaRuangan", "Nama_Ruangan", "nama_ruangan"],
+        kdInstalasi: ["kdInstalasi", "KdInstalasi", "Kd_Instalasi", "kd_instalasi", "kodeInstalasi"],
+        namaInstalasi: ["namaInstalasi", "NamaInstalasi", "Nama_Instalasi", "nama_instalasi"],
         umur: ["umur", "Umur"],
-        telepon: ["telepon", "Telepon", "noTelp", "NoTelp"],
-        alamat: ["alamat", "Alamat"],
-        ruangan: ["ruangan", "Ruangan"],
-        instalasiAsal: ["instalasiAsal", "InstalasiAsal"],
-        tglMasukAsal: ["tglMasukAsal", "TglMasukAsal"],
-        tglMasukIrna: ["tglMasukIrna", "TglMasukIrna", "tglMasukIRNA", "TglMasukIRNA"],
-        jenis: ["jenis", "Jenis", "jenisDiagnosa", "JenisDiagnosa"],
-        icD10: ["icD10", "ICD10", "icd10", "Icd10"],
         diagnosa: ["diagnosa", "Diagnosa"]
     };
 
@@ -272,10 +344,10 @@ const loadData = async () => {
     loading.value = true;
 
     try {
-        const response = await getMalariaReport(apiStartDate, apiEndDate);
+        const response = await getIrna(apiStartDate, apiEndDate);
         reports.value = normalizeRows(response);
     } catch (err) {
-        error.value = err?.response?.data?.message || err?.message || "Gagal menarik data malaria.";
+        error.value = err?.response?.data?.message || err?.message || "Gagal menarik data buku register all.";
         reports.value = [];
     } finally {
         loading.value = false;
@@ -306,9 +378,9 @@ const getExportValue = (item, column, index) => {
 };
 
 const exportExcel = () => {
-    const title = "Laporan Data Malaria";
+    const title = "Laporan Rawat Inap";
     const period = `Periode ${formatApiDate(startDate.value)} s/d ${formatApiDate(endDate.value)}`;
-    const fileName = `laporan-malaria-${formatApiDate(startDate.value)}-${formatApiDate(endDate.value)}.xls`;
+    const fileName = `laporan-rawat-inap-${formatApiDate(startDate.value)}-${formatApiDate(endDate.value)}.xls`;
 
     const headerRows = `
         <tr>
@@ -365,6 +437,8 @@ const exportExcel = () => {
 
     URL.revokeObjectURL(url);
 };
+
+ 
 </script>
 
 <style scoped>
@@ -441,6 +515,7 @@ const exportExcel = () => {
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
 }
 

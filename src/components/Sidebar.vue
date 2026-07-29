@@ -58,6 +58,51 @@
                         </RouterLink>
                     </div>
                 </Transition>
+                <Transition name="slide">
+                    <div v-show="tarikDataOpen" class="submenu">
+                        <RouterLink
+                            to="/tarikdata/bukuregisterall"
+                            class="submenu-item"
+                            @click="handleNavigate">
+                            <i class="pi pi-angle-right"></i>
+                            <span>IGD, IRJA, Rehab, HD</span>
+                        </RouterLink>
+                    </div>
+                </Transition>
+                <Transition name="slide">
+                    <div v-show="tarikDataOpen" class="submenu">
+                        <RouterLink
+                            to="/tarikdata/patologiklinik"
+                            class="submenu-item"
+                            @click="handleNavigate">
+                            <i class="pi pi-angle-right"></i>
+                            <span>Patologi Klinik</span>
+                        </RouterLink>
+                    </div>
+                </Transition>
+                <Transition name="slide">
+                    <div v-show="tarikDataOpen" class="submenu">
+                        <RouterLink
+                            to="/tarikdata/radiologi"
+                            class="submenu-item"
+                            @click="handleNavigate">
+                            <i class="pi pi-angle-right"></i>
+                            <span>Radiologi</span>
+                        </RouterLink>
+                    </div>
+                </Transition>
+                
+                <Transition name="slide">
+                    <div v-show="tarikDataOpen" class="submenu">
+                        <RouterLink
+                            to="/tarikdata/tindakanPelayanan"
+                            class="submenu-item"
+                            @click="handleNavigate">
+                            <i class="pi pi-angle-right"></i>
+                            <span>Tindakan Pelayanan</span>
+                        </RouterLink>
+                    </div>
+                </Transition>
             </div>
         </nav>
 

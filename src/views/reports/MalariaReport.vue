@@ -109,7 +109,7 @@
                     </Column>
 
                     <Column field="tglLahir" header="Tgl. Lahir" style="min-width: 140px">
-                        <template #body="{ data }">{{ formatDisplayDate(getValue(data, "tglLahir")) }}</template>
+                        <template #body="{ data }">{{ getValue(data, "tglLahir") }}</template>
                     </Column>
 
                     <Column field="umur" header="Umur" style="min-width: 110px">
@@ -133,11 +133,11 @@
                     </Column>
 
                     <Column field="tglMasukAsal" header="Tgl. Masuk Asal" style="min-width: 170px">
-                        <template #body="{ data }">{{ formatDisplayDate(getValue(data, "tglMasukAsal")) }}</template>
+                        <template #body="{ data }">{{ getValue(data, "tglMasukAsal") }}</template>
                     </Column>
 
                     <Column field="tglMasukIrna" header="Tgl. Masuk IRNA" style="min-width: 170px">
-                        <template #body="{ data }">{{ formatDisplayDate(getValue(data, "tglMasukIrna")) }}</template>
+                        <template #body="{ data }">{{ getValue(data, "tglMasukIrna") }}</template>
                     </Column>
 
                     <Column field="jenis" header="Jenis Diagnosa" style="min-width: 170px">
@@ -217,15 +217,24 @@ const formatDisplayDate = (value) => {
 
     const date = new Date(value);
 
+    // Jika format tanggal tidak valid, kembalikan nilai aslinya
     if (Number.isNaN(date.getTime())) {
         return value;
     }
 
-    return date.toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    });
+    // Fungsi bantuan untuk menambahkan angka 0 di depan (contoh: 5 jadi "05")
+    const pad = (num, size = 2) => String(num).padStart(size, '0');
+
+    const year = date.getFullYear();
+    const month = pad(date.getMonth() + 1); // Bulan dimulai dari 0, jadi ditambah 1
+    const day = pad(date.getDate());
+    const hours = pad(date.getHours());
+    const minutes = pad(date.getMinutes());
+    const seconds = pad(date.getSeconds());
+    const milliseconds = pad(date.getMilliseconds(), 3); // Milidetik butuh 3 digit
+
+    // Gabungkan dengan format YYYY-MM-DD HH:mm:ss.SSS
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
 };
 
 const normalizeRows = (payload) => {
