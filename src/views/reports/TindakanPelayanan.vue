@@ -197,7 +197,7 @@ const loadData = async () => {
         const response = await getTindakanPelayanan(selectedMonth.value, selectedYear.value);
         reports.value = normalizeRows(response);
     } catch (err) {
-        error.value = err?.response?.data?.message || err?.message || "Gagal menarik data tindakan pelayanan.";
+        error.value = err?.response?.data?.Message || err?.Message || "Gagal menarik data tindakan pelayanan.";
         reports.value = [];
     } finally {
         loading.value = false;

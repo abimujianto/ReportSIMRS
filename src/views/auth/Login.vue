@@ -154,29 +154,27 @@
 
         loading.value=true;
 
-        try{
-
-            await auth.login(
-
-                username.value,
-
-                password.value
-
-            );
-
-            router.push("/dashboard");
-
-        }
-
-        catch(ex){
-            if (ex.response) {
-
-                error.value = ex.response.data.message;
-
-            } else {
-
+        try{ 
+            await auth.login( 
+                username.value, 
+                password.value 
+            ); 
+            router.push({ name: "Dashboard" }); 
+        } 
+        catch(ex){ 
+            // 1. Jika error dikirim dari Backend via HTTP Response (seperti 400, 404, 500)
+            if (ex.response && ex.response.data) {
+                error.value = ex.response.data.Message 
+                        || ex.response.data.message 
+                        || "Terjadi kesalahan pada server.";
+            } 
+            // 2. Jika error dilempar dari Pinia Store (`throw new Error(...)`)
+            else if (ex.message) {
+                error.value = ex.message;
+            } 
+            // 3. Jika koneksi benar-benar putus / CORS terblokir
+            else {
                 error.value = "Tidak dapat terhubung ke server.";
-
             }
         }
 

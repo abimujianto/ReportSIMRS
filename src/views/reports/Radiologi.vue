@@ -192,7 +192,7 @@ const loadData = async () => {
         const response = await getRadiologi(selectedMonth.value, selectedYear.value);
         reports.value = normalizeRows(response);
     } catch (err) {
-        error.value = err?.response?.data?.message || err?.message || "Gagal menarik data radiologi.";
+        error.value = err?.response?.data?.Message || err?.Message || "Gagal menarik data radiologi.";
         reports.value = [];
     } finally {
         loading.value = false;

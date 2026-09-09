@@ -227,7 +227,7 @@ const reportColumns = [
     { header: "Status Keluar", key: "statusKeluar" },
     { header: "Status Pulang", key: "statusPulang" },
     { header: "Kondisi Pulang", key: "kondisiPulang" },
-    { header: "Tgl Stop Rawat", key: "tglStopRawat" },
+    { header: "Tgl Stop Rawat", key: "TglStopRawat" },
     { header: "Tgl Keluar", key: "tglKeluar", type: "date" },
     { header: "No Kamar No Bed", key: "noKamarNoBed" },
     { header: "Kelas Pelayanan", key: "kelasPelayanan" },
@@ -347,7 +347,7 @@ const loadData = async () => {
         const response = await getIrna(apiStartDate, apiEndDate);
         reports.value = normalizeRows(response);
     } catch (err) {
-        error.value = err?.response?.data?.message || err?.message || "Gagal menarik data buku register all.";
+        error.value = err?.response?.data?.Message || err?.Message || "Gagal menarik data buku register all.";
         reports.value = [];
     } finally {
         loading.value = false;

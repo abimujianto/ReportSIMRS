@@ -373,7 +373,7 @@ const loadData = async () => {
         const response = await getBukuRegisterAll(apiStartDate, apiEndDate, kdInstalasi.value);
         reports.value = normalizeRows(response);
     } catch (err) {
-        error.value = err?.response?.data?.message || err?.message || "Gagal menarik data buku register all.";
+        error.value = err?.response?.data?.Message || err?.Message || "Gagal menarik data buku register all.";
         reports.value = [];
     } finally {
         loading.value = false;
